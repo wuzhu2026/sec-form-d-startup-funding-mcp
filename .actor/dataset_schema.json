@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "companyName": {
+        "type": "string"
+      },
+      "signalScore": {
+        "type": "number"
+      },
+      "industryGroup": {
+        "type": "string"
+      },
+      "totalAmountSoldUsd": {
+        "type": "number"
+      },
+      "totalOfferingAmountUsd": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "leadExecutive": {
+        "type": "string"
+      },
+      "issuerLocation": {
+        "type": "string"
+      },
+      "fileDate": {
+        "type": "string"
+      },
+      "filingUrl": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Funding leads",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "signalScore",
+          "industryGroup",
+          "totalAmountSoldUsd",
+          "totalOfferingAmountUsd",
+          "leadExecutive",
+          "issuerLocation",
+          "fileDate",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": {
+            "label": "Company Name",
+            "format": "text"
+          },
+          "signalScore": {
+            "label": "Signal Score",
+            "format": "number"
+          },
+          "industryGroup": {
+            "label": "Industry Group",
+            "format": "text"
+          },
+          "totalAmountSoldUsd": {
+            "label": "Total Amount Sold USD",
+            "format": "number"
+          },
+          "totalOfferingAmountUsd": {
+            "label": "Total Offering Amount USD",
+            "format": "number"
+          },
+          "leadExecutive": {
+            "label": "Lead Executive",
+            "format": "text"
+          },
+          "issuerLocation": {
+            "label": "Issuer Location",
+            "format": "text"
+          },
+          "fileDate": {
+            "label": "File Date",
+            "format": "text"
+          },
+          "filingUrl": {
+            "label": "Filing Url",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

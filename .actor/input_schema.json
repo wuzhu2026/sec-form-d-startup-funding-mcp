@@ -1,0 +1,119 @@
+{
+  "title": "SEC Form D Startup Funding & Executive Leads MCP",
+  "description": "Screen recent EDGAR notices and rank funding leads.",
+  "schemaVersion": 1,
+  "type": "object",
+  "properties": {
+    "daysBack": {
+      "title": "Days back",
+      "description": "Inclusive UTC window when start date is empty.",
+      "type": "integer",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 90
+    },
+    "startDate": {
+      "title": "Start date",
+      "description": "Inclusive UTC date in YYYY-MM-DD format.",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "endDate": {
+      "title": "End date",
+      "description": "Inclusive UTC date in YYYY-MM-DD format.",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "query": {
+      "title": "Full-text search",
+      "description": "Optional EFTS keywords such as Robotics.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "includeAmendments": {
+      "title": "Include D/A",
+      "description": "Include amended filings as separate records.",
+      "type": "boolean",
+      "default": false
+    },
+    "excludeFunds": {
+      "title": "Exclude funds and SPVs",
+      "description": "Screen industry, securities, exemptions and issuer names.",
+      "type": "boolean",
+      "default": true
+    },
+    "excludeRealEstateAndEnergy": {
+      "title": "Exclude real estate and energy",
+      "description": "Remove selected property, coal and energy industries.",
+      "type": "boolean",
+      "default": true
+    },
+    "industries": {
+      "title": "Industries",
+      "description": "Match any industry substring, ignoring case.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "states": {
+      "title": "Office states",
+      "description": "Two-letter office codes, e.g. CA, NY.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z]{2}$"
+      }
+    },
+    "minAmountSold": {
+      "title": "Minimum sold (USD)",
+      "description": "Minimum reported sales.",
+      "type": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "minOfferingAmount": {
+      "title": "Minimum offering (USD)",
+      "description": "Uses amount sold for indefinite offerings.",
+      "type": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxLeads": {
+      "title": "Maximum leads",
+      "description": "Return the highest-ranked results.",
+      "type": "integer",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxFilingsToInspect": {
+      "title": "Maximum filings",
+      "description": "Maximum XML documents to inspect.",
+      "type": "integer",
+      "default": 80,
+      "minimum": 1,
+      "maximum": 250
+    },
+    "minSignalScore": {
+      "title": "Minimum score",
+      "description": "Keep leads at or above this score.",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "userAgent": {
+      "title": "SEC user agent",
+      "description": "Identify your application with a monitored contact email.",
+      "type": "string",
+      "editor": "textfield",
+      "default": "WuzhuSecFormDMcp/1.0 (wuzhu2026@gmail.com)"
+    }
+  }
+}

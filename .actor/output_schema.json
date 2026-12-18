@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC Form D Startup Funding & Executive Leads MCP",
+  "properties": {
+    "leads": {
+      "type": "string",
+      "title": "Funding leads",
+      "description": "companyName, signalScore, industryGroup, totalAmountSoldUsd, totalOfferingAmountUsd, leadExecutive, issuerLocation, fileDate, filingUrl",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Filter audit",
+      "description": "Inspection counts, industries and warnings.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

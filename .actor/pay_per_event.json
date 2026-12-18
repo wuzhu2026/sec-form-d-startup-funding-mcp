@@ -1,0 +1,10 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "events": {
+    "startup-funding-lead": {
+      "title": "Startup funding lead",
+      "description": "Per verified operating startup funding lead returned with default filters. Filtered funds and zero-match runs are never charged.",
+      "priceUsd": 0.008
+    }
+  }
+}
