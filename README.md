@@ -2,6 +2,18 @@
 
 Find private issuers reporting new securities sales on EDGAR. Each run searches the live SEC full-text index, reads the underlying Form D XML, and returns ranked leads with filing links. Indexing can lag submission. Schedule repeated runs for monitoring and deduplicate on `accessionNumber`.
 
+## MCP quick start
+
+**Official MCP Registry ID** [`io.github.wuzhu2026/sec-form-d-startup-funding-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/sec-form-d-startup-funding-mcp)
+
+1. Add this **Streamable HTTP** endpoint to your MCP client: `https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp`
+2. Authenticate with Apify via OAuth or a Bearer token in the `Authorization` header. Never put tokens in the URL.
+3. Call `tools/list` to find `wuzhu--sec-form-d-startup-funding-mcp`, then run it with the [example input](#example-input).
+
+**Pay-Per-Event (PPE)** · One event per returned lead. Empty results are free. See [Apify Store](https://apify.com/wuzhu/sec-form-d-startup-funding-mcp) for pricing.
+
+**Reported sales can differ from cash received.** Check `salesClarification` in the filing.
+
 - **B2B SDRs** can filter by office state and reported sales, then check the named officer and filing before outreach.
 - **VC analysts** can track SAFE descriptions, first-sale dates, reported sales and remaining capacity in a sector.
 - **AI agents** can cite the filing and surface `salesClarification`. For example, ROOSTR reported $250,000 sold and clarified that it had received $125,000 to date.
@@ -100,7 +112,7 @@ Connect any MCP-compatible client (Claude Desktop, Cursor, OpenAI Agents, or cus
 }
 ```
 
-Discover the Actor tool with `tools/list`, then call its returned name with the input object above as arguments. For example, ask an agent to find California technology issuers with at least $250k sold and cite each filing. Apify hosts the MCP transport. This repository runs a batch Actor with standby disabled.
+Ask an agent to find California technology issuers with at least $250k sold and cite each filing. Apify hosts the MCP transport. This repository runs a batch Actor with standby disabled.
 
 ### Billing
 
