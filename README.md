@@ -1,22 +1,55 @@
 # SEC Form D Startup Funding MCP
 
+[![Apify Store](https://img.shields.io/badge/Apify%20Store-wuzhu%2Fsec--form--d--startup--funding--mcp-00B2FF?logo=apify&logoColor=white)](https://apify.com/wuzhu/sec-form-d-startup-funding-mcp)
+
 Find private issuers reporting new securities sales on EDGAR. Each run searches the live SEC full-text index, reads the underlying Form D XML, and returns ranked leads with filing links. Indexing can lag submission. Schedule repeated runs for monitoring and deduplicate on `accessionNumber`.
+
+## Quick Try — 1 funding lead
+
+1. Open the [Apify Store listing](https://apify.com/wuzhu/sec-form-d-startup-funding-mcp), click **Try** or **Start** and sign in to Apify. No MCP setup is needed.
+2. In **Input → JSON**, replace the entire input with this query.
+
+```json
+{
+  "daysBack": 7,
+  "maxLeads": 1
+}
+```
+
+**Pay per event.** One returned lead costs $0.008 at the base rate ($8/1,000). Eligible Apify subscribers may see Store rates starting at $5.60/1,000. The live Store price for your account applies. No matches means no event charge.
+
+Click **Start** and open **Output → Funding leads** or the default dataset. Check the reported sale in `totalAmountSoldUsd` against the original filing at `filingUrl`. If no issuer qualifies, check **Filter audit** for warnings and try a longer lookback.
+
+### Real filing — ROOSTR INC (selected fields)
+
+This historical filing illustrates the output. The rolling seven-day search may return a different issuer.
+
+```json
+{
+  "companyName": "ROOSTR INC",
+  "cik": "0002171155",
+  "industryGroup": "Other Technology",
+  "signalScore": 100,
+  "signalTier": "hot",
+  "totalAmountSoldUsd": 250000,
+  "totalOfferingAmountUsd": 250000,
+  "descriptionOfOtherType": "Simple Agreement for Future Equity (SAFE)",
+  "leadExecutive": "Christopher Richard John Anderson",
+  "issuerLocation": "San Diego, CA",
+  "fileDate": "2026-12-18",
+  "filingUrl": "https://www.sec.gov/Archives/edgar/data/2171155/000217115526000001/0002171155-26-000001-index.html"
+}
+```
+
+**Reported sales can differ from cash received.** Check `salesClarification` in the filing.
 
 ## MCP quick start
 
 **Official MCP Registry ID** [`io.github.wuzhu2026/sec-form-d-startup-funding-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/sec-form-d-startup-funding-mcp)
 
-1. Add this **Streamable HTTP** endpoint to your MCP client: `https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp`
-2. Authenticate with Apify via OAuth or a Bearer token in the `Authorization` header. Never put tokens in the URL.
-3. Call `tools/list` to find `wuzhu--sec-form-d-startup-funding-mcp`, then run it with the [example input](#example-input).
+The Apify **Streamable HTTP** endpoint requires `Authorization: Bearer <token>`. Anonymous calls are not supported. OAuth clients supply the token after sign-in. Never put tokens in the URL.
 
-**Pay-Per-Event (PPE)** · One event per returned lead. Empty results are free. See [Apify Store](https://apify.com/wuzhu/sec-form-d-startup-funding-mcp) for pricing.
-
-**Reported sales can differ from cash received.** Check `salesClarification` in the filing.
-
-- **B2B SDRs** can filter by office state and reported sales, then check the named officer and filing before outreach.
-- **VC analysts** can track SAFE descriptions, first-sale dates, reported sales and remaining capacity in a sector.
-- **AI agents** can cite the filing and surface `salesClarification`. For example, ROOSTR reported $250,000 sold and clarified that it had received $125,000 to date.
+After setup, call `tools/list` to find `wuzhu--sec-form-d-startup-funding-mcp`, then run it with the Quick Try JSON above.
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / Claude Code)
 
@@ -24,13 +57,32 @@ Choose one client. For token-based setup, replace `<YOUR_APIFY_TOKEN>` with your
 
 ### Claude Desktop
 
-In **Settings → Connectors**, add a custom connector named `sec-form-d-funding`. Paste this URL and sign in with Apify via OAuth.
+For token access, install Node.js with `npx`. Open **Settings → Developer → Edit Config**, add this to `claude_desktop_config.json` and fully restart Claude Desktop. The local `mcp-remote` bridge connects to Apify over Streamable HTTP.
+
+```json
+{
+  "mcpServers": {
+    "sec-form-d-funding": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp",
+        "--transport", "http-only",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": { "AUTH_HEADER": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+Alternatively, for OAuth, in **Settings → Connectors**, add a custom connector named `sec-form-d-funding`. Paste this URL and sign in with Apify via OAuth.
 
 ```text
 https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp
 ```
 
-### Cursor
+### Cursor (native remote HTTP)
 
 Save in `~/.cursor/mcp.json` and enable the server in Cursor.
 
@@ -67,6 +119,12 @@ Run from your project directory, then check the connection with `/mcp` in Claude
 ```sh
 claude mcp add --transport http sec-form-d-funding "https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp" --header "Authorization: Bearer <YOUR_APIFY_TOKEN>"
 ```
+
+## Who uses these leads?
+
+- **B2B SDRs** can filter by office state and reported sales, then check the named officer and filing before outreach.
+- **VC analysts** can track SAFE descriptions, first-sale dates, reported sales and remaining capacity in a sector.
+- **AI agents** can cite the filing and surface `salesClarification`. For example, ROOSTR reported $250,000 sold and clarified that it had received $125,000 to date.
 
 ## Why a search can contain 75%+ fund noise
 
@@ -122,24 +180,7 @@ For the Actor entry point put input JSON in `storage/key_value_stores/default/IN
 | minSignalScore | 0 through 100, default 0. |
 | userAgent | Defaults to `WuzhuSecFormDMcp/1.0 (wuzhu2026@gmail.com)`. Supply your own organization and monitored contact email for deployments. |
 
-## Example dataset row (selected fields)
-
-```json
-{
-  "companyName": "ROOSTR INC",
-  "cik": "0002171155",
-  "industryGroup": "Other Technology",
-  "signalScore": 100,
-  "signalTier": "hot",
-  "totalAmountSoldUsd": 250000,
-  "totalOfferingAmountUsd": 250000,
-  "descriptionOfOtherType": "Simple Agreement for Future Equity (SAFE)",
-  "leadExecutive": "Christopher Richard John Anderson",
-  "issuerLocation": "San Diego, CA",
-  "fileDate": "2026-12-18",
-  "filingUrl": "https://www.sec.gov/Archives/edgar/data/2171155/000217115526000001/0002171155-26-000001-index.html"
-}
-```
+## Reading the score and audit
 
 The score starts at 20. New filings add 15, growth industries add 15 and other operating industries add 6. The larger of sales and offering size earns 20 for $250k–$50M inclusive or 10 for other amounts of at least $50k. Positive sales add 10, reaching half of a known positive offering adds 5, recent or pending incorporation adds 10 and an executive role adds 5. Scores cap at 100. Hot begins at 75, warm at 55 and standard covers lower scores. Filing date breaks ties, newest first. The score ranks research priority and does not predict investment returns.
 
