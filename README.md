@@ -18,6 +18,56 @@ Find private issuers reporting new securities sales on EDGAR. Each run searches 
 - **VC analysts** can track SAFE descriptions, first-sale dates, reported sales and remaining capacity in a sector.
 - **AI agents** can cite the filing and surface `salesClarification`. For example, ROOSTR reported $250,000 sold and clarified that it had received $125,000 to date.
 
+## Quick Setup (Claude Desktop / Cursor / Windsurf / Claude Code)
+
+Choose one client. For token-based setup, replace `<YOUR_APIFY_TOKEN>` with your [Apify API token](https://console.apify.com/settings/integrations) locally. Keep credentials out of version control. If you already have `mcpServers`, merge only the new entry.
+
+### Claude Desktop
+
+In **Settings → Connectors**, add a custom connector named `sec-form-d-funding`. Paste this URL and sign in with Apify via OAuth.
+
+```text
+https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp
+```
+
+### Cursor
+
+Save in `~/.cursor/mcp.json` and enable the server in Cursor.
+
+```json
+{
+  "mcpServers": {
+    "sec-form-d-funding": {
+      "url": "https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp",
+      "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+### Windsurf
+
+Save in `~/.codeium/windsurf/mcp_config.json` and refresh Cascade’s MCP servers.
+
+```json
+{
+  "mcpServers": {
+    "sec-form-d-funding": {
+      "serverUrl": "https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp",
+      "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+### Claude Code
+
+Run from your project directory, then check the connection with `/mcp` in Claude Code.
+
+```sh
+claude mcp add --transport http sec-form-d-funding "https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp" --header "Authorization: Bearer <YOUR_APIFY_TOKEN>"
+```
+
 ## Why a search can contain 75%+ fund noise
 
 A Form D search includes private funds, feeder vehicles and individual series alongside operating companies. One manager can file separately for multiple vehicles. Keywords common in asset management concentrate these filings further.
@@ -98,19 +148,6 @@ The score starts at 20. New filings add 15, growth industries add 15 and other o
 ## MCP and Apify deployment
 
 Published on Apify Store: **[apify.com/wuzhu/sec-form-d-startup-funding-mcp](https://apify.com/wuzhu/sec-form-d-startup-funding-mcp)**
-
-Connect any MCP-compatible client (Claude Desktop, Cursor, OpenAI Agents, or custom HTTP MCP clients) directly via Apify's hosted MCP endpoint:
-
-```json
-{
-  "mcpServers": {
-    "sec-form-d-funding": {
-      "type": "http",
-      "url": "https://mcp.apify.com/?actors=wuzhu/sec-form-d-startup-funding-mcp"
-    }
-  }
-}
-```
 
 Ask an agent to find California technology issuers with at least $250k sold and cite each filing. Apify hosts the MCP transport. This repository runs a batch Actor with standby disabled.
 
