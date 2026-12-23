@@ -4,19 +4,18 @@
 
 Find private issuers reporting new securities sales on EDGAR. Each run searches the live SEC full-text index, reads the underlying Form D XML, and returns ranked leads with filing links. Indexing can lag submission. Schedule repeated runs for monitoring and deduplicate on `accessionNumber`.
 
+[Free SEC Form D sample](https://wuzhu2026.github.io/notes/sec-form-d-startup-leads.html) — You can read the original filings for free on SEC EDGAR. Hosted bulk extraction is billed per returned lead.
+
 ## Quick Try — 1 funding lead
 
 1. Open the [Apify Store listing](https://apify.com/wuzhu/sec-form-d-startup-funding-mcp), click **Try** or **Start** and sign in to Apify. No MCP setup is needed.
 2. In **Input → JSON**, replace the entire input with this query.
 
 ```json
-{
-  "daysBack": 7,
-  "maxLeads": 1
-}
+{"daysBack":7,"maxLeads":1}
 ```
 
-**Pay per event.** One returned lead costs $0.008 at the base rate ($8/1,000). Eligible Apify subscribers may see Store rates starting at $5.60/1,000. The live Store price for your account applies. No matches means no event charge.
+**Base price** (pay per event) — $0.008/lead ($8/1,000 leads). Eligible Apify subscribers may see Store rates starting at $5.60/1,000. The live Store price for your account applies. No matches means no event charge.
 
 Click **Start** and open **Output → Funding leads** or the default dataset. Check the reported sale in `totalAmountSoldUsd` against the original filing at `filingUrl`. If no issuer qualifies, check **Filter audit** for warnings and try a longer lookback.
 
