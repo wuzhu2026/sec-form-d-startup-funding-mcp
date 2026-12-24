@@ -1,6 +1,8 @@
-# SEC Form D Startup Funding MCP
+# SEC Form D Startup Funding MCP — by Wuzhu
 
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-wuzhu%2Fsec--form--d--startup--funding--mcp-00B2FF?logo=apify&logoColor=white)](https://apify.com/wuzhu/sec-form-d-startup-funding-mcp)
+
+Part of the [Wuzhu MCP Hub](https://wuzhu2026.github.io/mcp.html) (`io.github.wuzhu2026/sec-form-d-startup-funding-mcp`).
 
 Find private issuers reporting new securities sales on EDGAR. Each run searches the live SEC full-text index, reads the underlying Form D XML, and returns ranked leads with filing links. Indexing can lag submission. Schedule repeated runs for monitoring and deduplicate on `accessionNumber`.
 
